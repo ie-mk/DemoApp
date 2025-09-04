@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  Image,
-  View,
-  Text,
-  StyleSheet,
-  Platform,
-} from "react-native";
+import { Image, View, Text, StyleSheet, Platform } from "react-native";
 import CustomButton from "../components/CustomButton";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
@@ -23,24 +17,19 @@ export default function ProfileScreen({ navigation }: Props) {
   const logout = async () => {
     try {
       await AsyncStorage.removeItem("isLoggedIn");
-    } catch (e) {}
+    } catch (e) {
+      console.log(e);
+    }
     navigation.reset({ index: 0, routes: [{ name: "Login" }] });
   };
 
   return (
     <View style={styles.container}>
       <View style={styles.formContainer}>
-        {/* <Text style={styles.title}>👤 Profile</Text> */}
         <Image source={{ uri: user.avatar }} style={styles.avatar} />
         <Text style={styles.name}>{user.name}</Text>
         <Text style={styles.email}>{user.email}</Text>
-
-        {/* <Text style={{ marginBottom: 20 }}>User details will appear here.</Text> */}
-        <CustomButton
-          title="Logout"
-          icon="log-out"
-          onPress={logout}
-        />
+        <CustomButton title="Logout" icon="log-out" onPress={logout} />
       </View>
     </View>
   );
@@ -53,18 +42,12 @@ const styles = StyleSheet.create({
     padding: 20,
     backgroundColor: "#fff",
   },
-  // container: {
-  //   flex: 1,
-  //   alignItems: "center",
-  //   justifyContent: "center",
-  //   padding: 16,
-  // },
   formContainer: {
     justifyContent: "center",
     alignItems: "center",
     width: "70%",
     height: "70%",
-    margin: "auto", 
+    margin: "auto",
     borderWidth: 1,
     borderColor: "#ddd",
     borderRadius: 8,
@@ -75,7 +58,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     width: "70%",
-    // width: Platform.OS === "web" ? "40%" : "70%",
     height: "70%",
     margin: "auto",
     borderWidth: 1,

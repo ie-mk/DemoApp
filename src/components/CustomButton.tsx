@@ -5,7 +5,6 @@ import {
   Text,
   StyleSheet,
   View,
-  Platform,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import type { ComponentProps } from "react";

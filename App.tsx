@@ -7,8 +7,9 @@ import { RootStackParamList } from "./src/types/navigation";
 import * as Linking from "expo-linking";
 
 export default function App() {
-  const [initialRoute, setInitialRoute] =
-    useState<keyof RootStackParamList | null>(null);
+  const [initialRoute, setInitialRoute] = useState<
+    keyof RootStackParamList | null
+  >(null);
 
   useEffect(() => {
     const checkLogin = async () => {
@@ -38,7 +39,6 @@ export default function App() {
         Welcome: "welcome",
         Home: "home",
         Profile: "profile",
-        // add other screens here
       },
     },
   };

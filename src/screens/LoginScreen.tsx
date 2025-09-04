@@ -4,10 +4,9 @@ import {
   Text,
   TextInput,
   StyleSheet,
-  NativeSyntheticEvent,
-  TextInputChangeEventData,
   Platform,
   Keyboard,
+  KeyboardAvoidingView,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import CustomButton from "../components/CustomButton";
@@ -15,13 +14,10 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../types/navigation";
 import { colors } from "../styles/globalStyles";
-import KeyboardSafeAreaView from "../components/KeyboardSafeAreaView";
-
 
 type Props = NativeStackScreenProps<RootStackParamList, "Login">;
 
 export default function LoginScreen({ navigation }: Props) {
- 
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -69,21 +65,16 @@ export default function LoginScreen({ navigation }: Props) {
     }, 2000);
   };
 
-  // const handleKeyPress = (event: any) => {
-  //   if (Platform.OS === "web" && event.nativeEvent.key === "Enter") {
-  //     handleLogin();
-  //   }
-  // };
-
   return (
-    <KeyboardSafeAreaView  style={styles.container}>
-     
-
+    <KeyboardAvoidingView
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      style={styles.container}
+    >
       <View style={styles.formContainer}>
-      <View style={{alignItems:'center'}}>
-      <Ionicons name="logo-apple-appstore" size={80} color="#4287f5" />
-      <Text style={styles.title}> DemoApp </Text>
-      </View>
+        <View style={{ alignItems: "center" }}>
+          <Ionicons name="logo-apple-appstore" size={80} color="#4287f5" />
+          <Text style={styles.title}> DemoApp </Text>
+        </View>
         <Text style={styles.title}>Login</Text>
         <View style={styles.emailcontainer}>
           <View style={styles.inputContainer}>
@@ -125,9 +116,14 @@ export default function LoginScreen({ navigation }: Props) {
           )}
         </View>
 
-        <CustomButton title="Login" icon="enter" onPress={handleLogin} loading={formData.loading} />
+        <CustomButton
+          title="Login"
+          icon="enter"
+          onPress={handleLogin}
+          loading={formData.loading}
+        />
       </View>
-    </KeyboardSafeAreaView >
+    </KeyboardAvoidingView>
   );
 }
 
@@ -143,11 +139,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     width: "70%",
     height: "70%",
-    margin: "auto", 
+    margin: "auto",
     borderWidth: 1,
     borderColor: "#ddd",
     borderRadius: 8,
-   // elevation: 4,
+    // elevation: 4,
     // padding: 20,
   },
   title: {
